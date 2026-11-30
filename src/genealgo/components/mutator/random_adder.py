@@ -12,19 +12,22 @@ class RandomAdderMutator(Mutator):
         self, mutation_rate: float, characteristic: List[Any], max_genes: int = 5
     ):
         """
-        Initialize the RandomResettingMutator with a mutation rate and value range.
+        Initialize the RandomAdderMutator with a mutation rate, value pool, and max genes to add.
 
         Args:
-            mutation_rate (float): The probability of mutation.
-            characteristic (List[Any]): The range of values for resetting genes.
+            mutation_rate (float): The probability of adding each candidate gene.
+            characteristic (List[Any]): The pool of values for added genes.
+            max_genes (int): Maximum number of candidate genes to add. Must be >= 1.
         """
         super().__init__(mutation_rate)
+        if max_genes < 1:
+            raise ValueError("max_genes must be at least 1.")
         self.max_genes = max_genes
         self.characteristic = characteristic
 
     def mutate(self, offspring: List[Any]) -> List[Any]:
         """
-        Mutate the offspring by resetting genes to random values within the specified range.
+        Mutate the offspring by appending random genes from the configured pool.
 
         Args:
             offspring (List[Any]): The offspring to be mutated.
@@ -32,10 +35,11 @@ class RandomAdderMutator(Mutator):
         Returns:
             List[Any]: The mutated offspring.
         """
+        mutated = offspring.copy()
         genes_to_add = random.randint(1, self.max_genes)
 
         for _ in range(genes_to_add):
             if random.random() < self.get_mutation_rate():
-                offspring.append(random.choice(self.characteristic))
+                mutated.append(random.choice(self.characteristic))
 
-        return offspring.copy()
+        return mutated

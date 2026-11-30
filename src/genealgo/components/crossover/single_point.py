@@ -6,7 +6,9 @@ class SinglePointCrossOver(CrossOver):
     A class to represent a Single-Point CrossOver operation for genetic algorithms.
     """
 
-    def __init__(self, op_mod="balance") -> None:
+    def __init__(self, op_mod: str = "balance") -> None:
+        if op_mod not in ("min", "balance"):
+            raise ValueError(f"Invalid op_mod '{op_mod}'. Expected 'min' or 'balance'.")
         self._op_mod = op_mod
 
     def __call__(self, X: List[Any], Y: List[Any]) -> Tuple[List[Any], List[Any]]:

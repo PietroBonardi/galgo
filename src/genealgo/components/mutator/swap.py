@@ -17,12 +17,13 @@ class SwapMutator(Mutator):
         Returns:
             List[Any]: The mutated offspring.
         """
-        if random.random() < self.mutation_rate:
+        mutated = offspring.copy()
+        if random.random() < self.get_mutation_rate():
             # Ensure there are at least two genes to swap
-            if len(offspring) < 2:
-                return offspring
+            if len(mutated) < 2:
+                return mutated
             # swap the genes
-            idx1, idx2 = random.sample(range(len(offspring)), 2)
-            offspring[idx1], offspring[idx2] = offspring[idx2], offspring[idx1]
+            idx1, idx2 = random.sample(range(len(mutated)), 2)
+            mutated[idx1], mutated[idx2] = mutated[idx2], mutated[idx1]
 
-        return offspring
+        return mutated

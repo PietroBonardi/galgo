@@ -29,8 +29,9 @@ class RandomResettingMutator(Mutator):
         Returns:
             List[Any]: The mutated offspring.
         """
-        for i in range(len(offspring)):
+        mutated = offspring.copy()
+        for i in range(len(mutated)):
             if random.random() < self.get_mutation_rate():
-                offspring[i] = random.choice(self.characteristics)
+                mutated[i] = random.choice(self.characteristics)
 
-        return offspring.copy()
+        return mutated

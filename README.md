@@ -39,6 +39,6 @@ To use the genetic algorithm, you need to define the following components by ext
     │   │   ├── mutator.py
     │   │   ├── parents.py
     │   │   └── population.py
-    │   └── setup.py
+    ├── pyproject.toml
     ├── Makefile
     └── README.md

@@ -1,6 +1,6 @@
-from typing import Any, List, Tuple
+from typing import Any, List, Optional, Tuple
 from genealgo.components.fitness import Fitness
-from genealgo.components.parent.roulette_wheel import ParentSelector
+from genealgo.components.parent.base import ParentSelector
 from genealgo.components.mutator.base import Mutator
 from genealgo.components.crossover.base import CrossOver
 
@@ -68,21 +68,25 @@ class GeneticAlgo:
         """
         return self.parent_selector.select(population=population, fitnesses=fitnesses)
 
-    def best_gene(self, population: List[Any]) -> Tuple[Any, float]:
+    def best_gene(
+        self, population: List[Any], fitnesses: Optional[List[float]] = None
+    ) -> Tuple[Any, float]:
         """
         Find the best individual in the population based on fitness.
 
         Args:
             population (List[Any]): The population of individuals.
-            fitnesses (List[float]): The fitness values of the individuals.
+            fitnesses (Optional[List[float]]): Optional precomputed fitness values.
 
         Returns:
             Tuple[Any, float]: A tuple containing the best individual and its fitness.
         """
-        fit_pop = zip(population, self.compute_fitness(population))
-        return sorted(list(fit_pop), key=lambda x: x[1])[-1]
+        if not population:
+            raise ValueError("Population cannot be empty.")
+        scores = fitnesses if fitnesses is not None else self.compute_fitness(population)
+        return max(zip(population, scores), key=lambda x: x[1])
 
-    def __call__(self, population: List[Any]) -> List[str]:
+    def __call__(self, population: List[Any]) -> List[Any]:
         """
         Run the genetic algorithm for the specified number of generations.
 
@@ -90,14 +94,18 @@ class GeneticAlgo:
             population (List[Any]): The initial population of individuals.
 
         Returns:
-            List[str]: A list of the best individuals from each generation as strings.
+            List[Any]: A list of the best individuals from each generation.
         """
+        if len(population) < 2:
+            raise ValueError("Population must contain at least two individuals.")
+
         best_genes = []
+        pop_size = len(population)
 
         for _ in range(self.generations):
             fitnesses = self.compute_fitness(population)
             new_pop = []
-            for _ in range(len(population) // 2):
+            for _ in range((pop_size + 1) // 2):
                 # Select parents
                 X, Y = self.select_parents(population, fitnesses)
                 # Perform crossover
@@ -108,7 +116,7 @@ class GeneticAlgo:
                 # Add offspring to the new population
                 new_pop.extend([offspringX, offspringY])
 
-            population = new_pop
+            population = new_pop[:pop_size]
             best_genes.append(self.best_gene(population))
 
             # Early stop condition
