@@ -1,44 +1,80 @@
 # GALGO
 
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) 
-![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue)
 
 ### Overview
+
 ![Logo](./media/galgo-logo.png)
-GALGO is an implementation of the genetic algorithm, designed for flexibility and ease of use.
 
-### Experiments
+GALGO (`genealgo`) is a modular Python implementation of the genetic algorithm, designed for flexibility and ease of use.
 
-To demonstrate the functionality of Galgo, an `experiments` folder has been included. This folder contains a vanilla example that uses random strings as individuals. The example provides a clear guide on how to wrap the `Population` and `Fitness` classes, which are the core components you need to configure before running the genetic algorithm.
+### Installation
+
+Install the package locally in editable mode:
+
+```bash
+pip install -e .
+```
+
+To install optional dependencies for running examples or development:
+
+```bash
+pip install -e ".[examples]"
+pip install -e ".[dev]"
+```
+
+### Examples
+
+To demonstrate the functionality of GALGO, an `examples/` folder is included with [string_vanilla.ipynb](examples/string_vanilla.ipynb). This notebook walks through evolving random strings toward a target string, showing how to subclass `Population` and `Fitness` and wire up `GeneticAlgo`.
 
 ### Key Components
 
-To use the genetic algorithm, you need to define the following components by extending these classes:
+To use the genetic algorithm, extend these abstract base classes:
 
-- **Population Class**: Manages the collection of individuals in the genetic algorithm.
-- **Fitness Class**: Evaluates the fitness of individuals based on a specific criterion.
+- **Population (`genealgo.components.population.Population`)**: Manages individual generation for the initial population.
+- **Fitness (`genealgo.components.fitness.Fitness`)**: Evaluates the fitness score of an individual.
 
+Built-in operators included:
+
+- **Parent Selection**: `RouletteWheelSelector`
+- **Crossover**: `SinglePointCrossOver`
+- **Mutators**: `SwapMutator`, `RandomResettingMutator`, `RandomAdderMutator`
 
 ### WIP
 
 - Upgrade early stopping
 - Enhance offspring evolution
 - Add visualization tool
+- Add unit test suite
 
 ### Project Structure
 
-    .
-    ├──── examples/
-    │       └── string_vanilla.py
-    ├── src/
-    │   ├── genealgo/
-    │   │   └── genetic_algorithm.py
-    │   └── components/
-    │   │   ├── crossover.py
-    │   │   ├── fitness.py
-    │   │   ├── mutator.py
-    │   │   ├── parents.py
-    │   │   └── population.py
-    ├── pyproject.toml
-    ├── Makefile
-    └── README.md
+```text
+.
+├── examples/
+│   └── string_vanilla.ipynb
+├── media/
+│   └── galgo-logo.png
+├── src/
+│   └── genealgo/
+│       ├── algo/
+│       │   └── genetic_algorithm.py
+│       └── components/
+│           ├── crossover/
+│           │   ├── base.py
+│           │   └── single_point.py
+│           ├── mutator/
+│           │   ├── base.py
+│           │   ├── random_adder.py
+│           │   ├── random_resetting.py
+│           │   └── swap.py
+│           ├── parent/
+│           │   ├── base.py
+│           │   └── roulette_wheel.py
+│           ├── fitness.py
+│           └── population.py
+├── Makefile
+├── pyproject.toml
+└── README.md
+```
