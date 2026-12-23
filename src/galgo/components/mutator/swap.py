@@ -1,7 +1,7 @@
 import random
 from typing import Any, List
 
-from genealgo.components.mutator.base import Mutator
+from galgo.components.mutator.base import Mutator
 
 
 class SwapMutator(Mutator):

@@ -1,6 +1,6 @@
 from typing import Any, List, Tuple
 
-from genealgo.components.crossover.base import CrossOver
+from galgo.components.crossover.base import CrossOver
 
 
 class SinglePointCrossOver(CrossOver):

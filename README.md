@@ -7,7 +7,7 @@
 
 ![Logo](./media/galgo-logo.png)
 
-GALGO (`genealgo`) is a modular Python implementation of the genetic algorithm, designed for flexibility and ease of use.
+GALGO (`galgo`) is a modular Python implementation of the genetic algorithm, designed for flexibility and ease of use.
 
 ### Installation
 
@@ -30,10 +30,10 @@ To demonstrate the functionality of GALGO, an `examples/` folder is included wit
 
 ### Key Components
 
-To use the genetic algorithm, extend these abstract base classes (available directly from `genealgo`):
+To use the genetic algorithm, extend these abstract base classes (available directly from `galgo`):
 
-- **Population (`genealgo.Population`)**: Manages individual generation for the initial population.
-- **Fitness (`genealgo.Fitness`)**: Evaluates the fitness score of an individual.
+- **Population (`galgo.Population`)**: Manages individual generation for the initial population.
+- **Fitness (`galgo.Fitness`)**: Evaluates the fitness score of an individual.
 
 Built-in operators included:
 
@@ -56,7 +56,7 @@ Built-in operators included:
 ├── media/
 │   └── galgo-logo.png
 ├── src/
-│   └── genealgo/
+│   └── galgo/
 │       ├── algo/
 │       │   └── genetic_algorithm.py
 │       └── components/

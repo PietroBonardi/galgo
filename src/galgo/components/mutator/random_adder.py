@@ -1,7 +1,7 @@
 import random
 from typing import Any, List, Sequence
 
-from genealgo.components.mutator.base import Mutator
+from galgo.components.mutator.base import Mutator
 
 
 class RandomAdderMutator(Mutator):

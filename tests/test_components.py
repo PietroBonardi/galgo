@@ -3,7 +3,7 @@ from typing import List
 
 import pytest
 
-from genealgo import (
+from galgo import (
     Population,
     RandomAdderMutator,
     RandomResettingMutator,

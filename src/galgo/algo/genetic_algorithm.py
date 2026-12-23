@@ -1,9 +1,9 @@
 from typing import Any, List, Optional, Tuple
 
-from genealgo.components.crossover.base import CrossOver
-from genealgo.components.fitness import Fitness
-from genealgo.components.mutator.base import Mutator
-from genealgo.components.parent.base import ParentSelector
+from galgo.components.crossover.base import CrossOver
+from galgo.components.fitness import Fitness
+from galgo.components.mutator.base import Mutator
+from galgo.components.parent.base import ParentSelector
 
 
 class GeneticAlgo:

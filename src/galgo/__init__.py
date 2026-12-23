@@ -1,5 +1,5 @@
-from genealgo.algo import GeneticAlgo
-from genealgo.components import (
+from galgo.algo import GeneticAlgo
+from galgo.components import (
     CrossOver,
     Fitness,
     Mutator,

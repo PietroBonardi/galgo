@@ -3,8 +3,8 @@ from typing import List
 
 import pytest
 
-import genealgo
-from genealgo import (
+import galgo
+from galgo import (
     Fitness,
     GeneticAlgo,
     RandomResettingMutator,
@@ -36,7 +36,7 @@ def test_top_level_exports() -> None:
         "SinglePointCrossOver",
         "SwapMutator",
     }
-    assert expected.issubset(set(genealgo.__all__))
+    assert expected.issubset(set(galgo.__all__))
 
 
 def test_genetic_algo_invalid_generations_raises() -> None:

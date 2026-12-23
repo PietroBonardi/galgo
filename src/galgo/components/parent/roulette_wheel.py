@@ -1,7 +1,7 @@
 import random
 from typing import Any, List, Tuple
 
-from genealgo.components.parent.base import ParentSelector
+from galgo.components.parent.base import ParentSelector
 
 
 class RouletteWheelSelector(ParentSelector):
