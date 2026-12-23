@@ -1,2 +1,13 @@
+.PHONY: local dev test format
+
 local:
-	pip3 install -e .
+	pip install -e .
+
+dev:
+	pip install -e ".[dev]"
+
+test:
+	pytest
+
+format:
+	black src tests

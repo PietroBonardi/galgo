@@ -1,28 +1,25 @@
-from typing import Any, List
 import random
+from typing import Any, List
+
 from genealgo.components.mutator.base import Mutator
 
-class SwapMutator(Mutator):
-    """
-    A mutator that swaps the positions of two randomly selected genes in the offspring.
-    """
 
-    def mutate(self, offspring: List[Any]) -> List[Any]:
-        """
-        Mutate the offspring by swapping the positions of two randomly selected genes.
+class SwapMutator(Mutator):
+    """A mutator that swaps the positions of two randomly selected genes."""
+
+    def mutate(self, individual: List[Any]) -> List[Any]:
+        """Mutate the individual by swapping two randomly selected genes.
 
         Args:
-            offspring (List[Any]): The offspring to be mutated.
+            individual (List[Any]): The individual to be mutated.
 
         Returns:
-            List[Any]: The mutated offspring.
+            List[Any]: The mutated individual.
         """
-        mutated = offspring.copy()
-        if random.random() < self.get_mutation_rate():
-            # Ensure there are at least two genes to swap
+        mutated = individual.copy()
+        if random.random() < self.mutation_rate:
             if len(mutated) < 2:
                 return mutated
-            # swap the genes
             idx1, idx2 = random.sample(range(len(mutated)), 2)
             mutated[idx1], mutated[idx2] = mutated[idx2], mutated[idx1]
 

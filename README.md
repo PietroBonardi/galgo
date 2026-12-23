@@ -30,10 +30,10 @@ To demonstrate the functionality of GALGO, an `examples/` folder is included wit
 
 ### Key Components
 
-To use the genetic algorithm, extend these abstract base classes:
+To use the genetic algorithm, extend these abstract base classes (available directly from `genealgo`):
 
-- **Population (`genealgo.components.population.Population`)**: Manages individual generation for the initial population.
-- **Fitness (`genealgo.components.fitness.Fitness`)**: Evaluates the fitness score of an individual.
+- **Population (`genealgo.Population`)**: Manages individual generation for the initial population.
+- **Fitness (`genealgo.Fitness`)**: Evaluates the fitness score of an individual.
 
 Built-in operators included:
 
@@ -46,7 +46,6 @@ Built-in operators included:
 - Upgrade early stopping
 - Enhance offspring evolution
 - Add visualization tool
-- Add unit test suite
 
 ### Project Structure
 
@@ -74,6 +73,9 @@ Built-in operators included:
 │           │   └── roulette_wheel.py
 │           ├── fitness.py
 │           └── population.py
+├── tests/
+│   ├── test_components.py
+│   └── test_genetic_algorithm.py
 ├── Makefile
 ├── pyproject.toml
 └── README.md

@@ -1,32 +1,32 @@
-from genealgo.components.parent.base import ParentSelector
-from typing import List, Tuple, Any
 import random
+from typing import Any, List, Tuple
+
+from genealgo.components.parent.base import ParentSelector
+
 
 class RouletteWheelSelector(ParentSelector):
-    """
-    Roulette Wheel Selector for genetic algorithms.
+    """Roulette wheel parent selector for genetic algorithms.
 
-    This class implements a selection method based on roulette wheel selection,
-    where individuals are selected proportionally to their fitness scores.
+    Selects individuals proportionally to their non-negative fitness scores.
     """
 
     def select(self, population: List[Any], fitnesses: List[float]) -> Tuple[Any, Any]:
-        """
-        Selects two individuals from the population based on their fitness scores.
+        """Select two individuals from the population based on their fitness scores.
 
-        This method uses the roulette wheel selection algorithm, where the probability of
-        selecting an individual is proportional to its fitness score. It prefers selecting
-        two distinct individuals when possible and falls back to two distinct indices if
-        the population has converged.
+        Prefers selecting two distinct individuals when possible and falls back
+        to two distinct indices if the population has converged.
 
         Args:
             population (List[Any]): A list of individuals in the population.
-            fitnesses (List[float]): A list of non-negative fitness scores corresponding
-                to the individuals in the population.
+            fitnesses (List[float]): A list of non-negative fitness scores
+                corresponding to the individuals in the population.
 
         Returns:
-            Tuple[Any, Any]: A tuple containing two selected individuals from the
-                population.
+            Tuple[Any, Any]: A tuple containing two selected individuals.
+
+        Raises:
+            ValueError: If population has fewer than two individuals, lengths
+                do not match, or any fitness score is negative.
         """
         if len(population) < 2:
             raise ValueError("Population must contain at least two individuals.")
@@ -47,17 +47,24 @@ class RouletteWheelSelector(ParentSelector):
 
         # Prefer selecting a second parent with a distinct value and positive weight
         distinct_candidates = [
-            i for i in indices if i != first_idx and population[i] != first and weights[i] > 0
+            i
+            for i in indices
+            if i != first_idx and population[i] != first and weights[i] > 0
         ]
         if distinct_candidates:
             candidate_weights = [weights[i] for i in distinct_candidates]
-            second_idx = random.choices(distinct_candidates, weights=candidate_weights, k=1)[0]
+            second_idx = random.choices(
+                distinct_candidates, weights=candidate_weights, k=1
+            )[0]
         else:
-            # Population has converged or only one individual has positive weight; pick another index
+            # Population has converged or only one individual has positive weight;
+            # pick another index.
             remaining = [i for i in indices if i != first_idx]
             remaining_weights = [weights[i] for i in remaining]
             if sum(remaining_weights) > 0:
-                second_idx = random.choices(remaining, weights=remaining_weights, k=1)[0]
+                second_idx = random.choices(remaining, weights=remaining_weights, k=1)[
+                    0
+                ]
             else:
                 second_idx = random.choice(remaining)
 

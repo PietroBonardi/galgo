@@ -1,28 +1,33 @@
-from typing import List, Any
 from abc import ABC, abstractmethod
+from typing import Any, List
 
 
 class Population(ABC):
-    """
-    Represents a population of individuals.
+    """Abstract base class representing a population of individuals.
 
     Attributes:
         _pop_size (int): The size of the population.
     """
 
     def __init__(self, pop_size: int) -> None:
-        """
-        Initialize a Population with the given size.
+        """Initialize a Population with the given size.
 
         Args:
-            pop_size (int): The size of the population.
+            pop_size (int): The size of the population. Must be greater than 0.
+
+        Raises:
+            ValueError: If pop_size is not greater than 0.
         """
+        if pop_size <= 0:
+            raise ValueError("pop_size must be greater than 0.")
         self._pop_size = pop_size
 
     @abstractmethod
-    def generate_individual(self):
-        """
-        Generate an individual.
+    def generate_individual(self) -> Any:
+        """Generate a single individual.
+
+        Returns:
+            Any: A newly generated individual.
 
         Raises:
             NotImplementedError: This method should be overridden by subclasses.
@@ -30,14 +35,9 @@ class Population(ABC):
         raise NotImplementedError
 
     def generate(self) -> List[Any]:
-        """
-        Generate a population of individuals.
+        """Generate a population of individuals.
 
         Returns:
-            List[str]: A list of generated individuals.
-
-        Raises:
-            AssertionError: If the population size is not greater than 0.
+            List[Any]: A list of generated individuals.
         """
-        assert self._pop_size > 0, "Population size has to be greater than 0"
         return [self.generate_individual() for _ in range(self._pop_size)]

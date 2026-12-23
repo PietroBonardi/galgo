@@ -1,18 +1,16 @@
 from abc import ABC, abstractmethod
-from typing import Any, List
+from typing import Any
+
 
 class Fitness(ABC):
-    """
-    Abstract base class for fitness evaluation.
-    """
+    """Abstract base class for fitness evaluation."""
 
     @abstractmethod
-    def evaluate(self, individual:List[Any]) -> float:
-        """
-        Evaluate the fitness of an individual.
+    def evaluate(self, individual: Any) -> float:
+        """Evaluate the fitness of an individual.
 
-        Parameters:
-            individual (Individual): The individual to evaluate.
+        Args:
+            individual (Any): The individual to evaluate.
 
         Returns:
             float: The fitness value of the individual.
