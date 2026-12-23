@@ -17,6 +17,9 @@ dependencies = []
 examples = [
     "Levenshtein",
 ]
+viz = [
+    "pillow",
+]
 dev = [
     "pytest",
     "black",
